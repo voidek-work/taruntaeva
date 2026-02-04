@@ -167,6 +167,18 @@ ul {
     color: var(--primary-color);
 }
 
+.header__menu a.btn {
+    color: white;
+}
+
+.header__menu a.btn:hover {
+    color: white;
+}
+
+.mobile-only-btn {
+    display: none;
+}
+
 .header__burger {
     display: none;
     flex-direction: column;
@@ -250,6 +262,7 @@ ul {
 }
 
 .hero-img {
+    max-width: 100%;
     width: 400px;
     height: 500px;
 }
@@ -632,7 +645,33 @@ ul {
 
     .about-img {
         object-position: unset;
+        height: 300px;
     }
+
+    .hero {
+        padding-top: 100px;
+        padding-bottom: 40px;
+    }
+
+    .hero__title {
+        font-size: 2rem;
+    }
+
+    .hero__subtitle {
+        font-size: 1.2rem;
+    }
+
+    .hero__actions {
+        flex-direction: column;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .hero__description {
+        font-size: 1rem;
+    }
+
 }
 
 @media (max-width: 768px) {
@@ -640,7 +679,11 @@ ul {
     .header__menu,
     .header__btn {
         display: none;
-        /* Simple hiding for MVP, JS can toggle */
+    }
+
+    .mobile-only-btn {
+        display: block;
+        margin-top: 15px;
     }
 
     .header__burger {

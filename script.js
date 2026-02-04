@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     // Smooth scrolling for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -25,15 +25,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Mobile Menu Toggle (Simple Implementation)
     const burger = document.querySelector('.header__burger');
     const menu = document.querySelector('.header__menu');
-    const headerBtn = document.querySelector('.header__btn');
 
-    if(burger) {
-        burger.addEventListener('click', () => {
-            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
-            headerBtn.style.display = headerBtn.style.display === 'inline-block' ? 'none' : 'inline-block';
-            
-            // Basic mobile menu styling injection
-            if(menu.style.display === 'flex') {
+    if (burger) {
+        const toggleMenu = () => {
+            const isMenuOpen = menu.style.display === 'flex';
+            if (isMenuOpen) {
+                menu.style.display = 'none';
+                // Clean up inline styles
+                menu.removeAttribute('style');
+            } else {
+                menu.style.display = 'flex';
+                // Basic mobile menu styling injection
                 menu.style.position = 'absolute';
                 menu.style.top = '70px';
                 menu.style.left = '0';
@@ -42,12 +44,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 menu.style.flexDirection = 'column';
                 menu.style.padding = '20px';
                 menu.style.boxShadow = '0 5px 10px rgba(0,0,0,0.1)';
-                
-                // Add header btn to mobile menu
-                headerBtn.style.display = 'block';
-                headerBtn.style.margin = '0 auto';
-                headerBtn.style.width = 'fit-content';
             }
+            // Animate burger icon (optional, can add class transform)
+            burger.classList.toggle('active');
+        };
+
+        burger.addEventListener('click', toggleMenu);
+
+        // Close menu when a link is clicked
+        const menuLinks = menu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) { // Only on mobile
+                    menu.style.display = 'none';
+                    menu.removeAttribute('style');
+                    burger.classList.remove('active');
+                }
+            });
         });
     }
 
