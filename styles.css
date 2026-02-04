@@ -88,13 +88,16 @@ ul {
 }
 
 .btn--primary {
-    background-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
     color: white;
+    box-shadow: 0 4px 14px rgba(45, 156, 219, 0.4);
+    border: none;
 }
 
 .btn--primary:hover {
-    background-color: var(--primary-dark);
+    background: linear-gradient(135deg, #3CA9E8 0%, #2980B9 100%);
     transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(45, 156, 219, 0.5);
 }
 
 .btn--outline {
