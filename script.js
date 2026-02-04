@@ -83,7 +83,58 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.section').forEach(section => {
         section.classList.add('fade-in');
         observer.observe(section);
+
     });
+
+    // Contact Form Handling
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.textContent;
+
+            // Get form data
+            const name = contactForm.querySelector('input[placeholder="Ваше имя"]').value;
+            const contact = contactForm.querySelector('input[placeholder="Ваш контакт (Telegram/WhatsApp)"]').value;
+            const message = contactForm.querySelector('textarea').value;
+
+            // Basic validation
+            if (!name || !contact) {
+                alert('Пожалуйста, заполните имя и контактные данные.');
+                return;
+            }
+
+            // Set loading state
+            submitBtn.textContent = 'Отправка...';
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ name, contact, message }),
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert('Спасибо! Ваша заявка успешно отправлена. Я свяжусь с вами в ближайшее время.');
+                    contactForm.reset();
+                } else {
+                    throw new Error(result.error || 'Ошибка отправки');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Произошла ошибка при отправке заявки. Пожалуйста, попробуйте позже или напишите мне в Telegram напрямую.');
+            } finally {
+                submitBtn.textContent = originalBtnText;
+                submitBtn.disabled = false;
+            }
+        });
+    }
 });
 
 // Add CSS for fade-in animation
